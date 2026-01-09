@@ -1,49 +1,23 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from './ProductCard';
-import product1 from '@/assets/product-1.jpg';
-import product2 from '@/assets/product-2.jpg';
-import product3 from '@/assets/product-3.jpg';
-import product4 from '@/assets/product-4.jpg';
-
-const products = [
-  {
-    id: '1',
-    name: 'Essentials Hoodie',
-    price: 285,
-    image: product1,
-    category: 'Tops',
-    rating: 4.8,
-    isNew: true,
-  },
-  {
-    id: '2',
-    name: 'Oversized Tee',
-    price: 125,
-    image: product2,
-    category: 'Tops',
-    rating: 4.6,
-  },
-  {
-    id: '3',
-    name: 'Wide Leg Trousers',
-    price: 345,
-    image: product3,
-    category: 'Bottoms',
-    rating: 4.9,
-    originalPrice: 425,
-  },
-  {
-    id: '4',
-    name: 'Wool Blend Coat',
-    price: 695,
-    image: product4,
-    category: 'Outerwear',
-    rating: 5.0,
-    isNew: true,
-  },
-];
+import { getProducts } from '@/lib/auth';
 
 const FeaturedProducts = () => {
+  const [products, setProducts] = useState<any[]>([]);
+
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
+  const loadProducts = async () => {
+    try {
+      const data = await getProducts();
+      setProducts(data.slice(0, 4));
+    } catch (error) {
+      console.error('Failed to load products');
+    }
+  };
   return (
     <section className="section-padding">
       <div className="container-custom">
@@ -60,17 +34,23 @@ const FeaturedProducts = () => {
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-          {products.map((product, index) => (
-            <div
-              key={product.id}
-              className="fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <ProductCard {...product} />
-            </div>
-          ))}
-        </div>
+        {products.length === 0 ? (
+          <div className="text-center py-12 text-muted-foreground">
+            <p>No products available</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+            {products.map((product, index) => (
+              <div
+                key={product.id}
+                className="fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <ProductCard {...product} />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
