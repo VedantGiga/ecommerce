@@ -1,0 +1,331 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Premium Fashion Palette */
+    --background: 40 20% 98%;
+    --foreground: 0 0% 8%;
+
+    --card: 40 15% 96%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 40 20% 98%;
+    --popover-foreground: 0 0% 8%;
+
+    --primary: 0 0% 8%;
+    --primary-foreground: 40 20% 98%;
+
+    --secondary: 35 10% 92%;
+    --secondary-foreground: 0 0% 8%;
+
+    --muted: 35 8% 90%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 30 15% 88%;
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 35 12% 88%;
+    --input: 35 12% 88%;
+    --ring: 0 0% 8%;
+
+    --radius: 0px;
+
+    /* Custom tokens */
+    --cream: 40 20% 98%;
+    --sand: 35 15% 90%;
+    --charcoal: 0 0% 20%;
+    --stone: 30 8% 75%;
+    
+    /* Spacing */
+    --section-padding: 6rem;
+    --container-padding: 1.5rem;
+    
+    /* Transitions */
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-duration: 400ms;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 40 20% 96%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 40 20% 96%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 40 20% 96%;
+
+    --primary: 40 20% 96%;
+    --primary-foreground: 0 0% 6%;
+
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 40 20% 96%;
+
+    --muted: 0 0% 18%;
+    --muted-foreground: 40 10% 60%;
+
+    --accent: 0 0% 14%;
+    --accent-foreground: 40 20% 96%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 40 20% 96%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 40 20% 96%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Typography */
+  .heading-display {
+    @apply text-5xl md:text-7xl lg:text-8xl font-semibold uppercase tracking-[-0.02em] leading-[0.9];
+  }
+
+  .heading-large {
+    @apply text-3xl md:text-4xl lg:text-5xl font-semibold uppercase tracking-[-0.02em] leading-[1.1];
+  }
+
+  .heading-medium {
+    @apply text-xl md:text-2xl font-medium uppercase tracking-[0.02em];
+  }
+
+  .heading-small {
+    @apply text-sm font-medium uppercase tracking-[0.15em];
+  }
+
+  .body-large {
+    @apply text-lg md:text-xl font-light leading-relaxed;
+  }
+
+  .body-regular {
+    @apply text-base font-light leading-relaxed;
+  }
+
+  .body-small {
+    @apply text-sm font-light leading-relaxed text-muted-foreground;
+  }
+
+  /* Layout */
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-[1800px] mx-auto px-4 md:px-8 lg:px-16;
+  }
+
+  /* Animations */
+  .hover-lift {
+    @apply transition-transform duration-500 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s var(--transition-smooth) forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.5s var(--transition-smooth) forwards;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.3s var(--transition-smooth) forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s var(--transition-smooth) forwards;
+  }
+
+  .stagger-1 { animation-delay: 50ms; }
+  .stagger-2 { animation-delay: 100ms; }
+  .stagger-3 { animation-delay: 150ms; }
+  .stagger-4 { animation-delay: 200ms; }
+  .stagger-5 { animation-delay: 250ms; }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .fade-in {
+    animation: fadeInUp 0.6s var(--transition-smooth) forwards;
+  }
+
+  .image-zoom {
+    @apply overflow-hidden;
+  }
+
+  .image-zoom img {
+    @apply transition-transform duration-700 ease-out;
+  }
+
+  .image-zoom:hover img {
+    @apply scale-105;
+  }
+
+  /* Product Card */
+  .product-card {
+    @apply cursor-pointer;
+  }
+
+  .product-card-image {
+    @apply aspect-[3/4] bg-secondary overflow-hidden mb-4;
+  }
+
+  .product-card-image img {
+    @apply w-full h-full object-cover transition-all duration-700 ease-out;
+  }
+
+  .product-card:hover .product-card-image img {
+    @apply scale-105;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center h-12 px-8 bg-primary text-primary-foreground 
+           text-sm font-medium uppercase tracking-[0.1em] 
+           transition-all duration-300 ease-out
+           hover:bg-foreground/90 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center h-12 px-8 
+           border border-foreground text-foreground
+           text-sm font-medium uppercase tracking-[0.1em] 
+           transition-all duration-300 ease-out
+           hover:bg-foreground hover:text-background active:scale-[0.98];
+  }
+
+  .btn-text {
+    @apply inline-flex items-center text-sm font-medium uppercase tracking-[0.1em]
+           transition-all duration-300 ease-out
+           hover:opacity-60;
+  }
+
+  /* Input */
+  .input-minimal {
+    @apply w-full h-12 px-0 bg-transparent border-0 border-b border-border
+           text-foreground placeholder:text-muted-foreground
+           focus:outline-none focus:border-foreground
+           transition-colors duration-300;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply text-sm font-medium uppercase tracking-[0.1em] 
+           transition-opacity duration-300
+           hover:opacity-50;
+  }
+
+  /* Underline animation */
+  .underline-hover {
+    @apply relative;
+  }
+
+  .underline-hover::after {
+    content: '';
+    @apply absolute left-0 bottom-0 w-0 h-px bg-foreground
+           transition-all duration-300 ease-out;
+  }
+
+  .underline-hover:hover::after {
+    @apply w-full;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
