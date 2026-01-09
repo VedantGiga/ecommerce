@@ -18,6 +18,8 @@ import Contact from "./pages/Contact";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
+import Checkout from "./pages/Checkout";
+
 const queryClient = new QueryClient();
 
 // Smooth scroll to top on route change
@@ -46,6 +48,7 @@ const App = () => (
           <Route path="/collections/:id" element={<Collections />} />
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
           <Route path="/account" element={<Account />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />

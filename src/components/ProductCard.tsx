@@ -109,9 +109,9 @@ const ProductCard = ({
 
         {/* Price */}
         <div className="flex items-center gap-2">
-          <p className="text-base font-medium">${price.toFixed(2)}</p>
+          <p className="text-base font-medium">₹{price.toFixed(2)}</p>
           {originalPrice && (
-            <p className="text-sm text-muted-foreground line-through">${originalPrice.toFixed(2)}</p>
+            <p className="text-sm text-muted-foreground line-through">₹{originalPrice.toFixed(2)}</p>
           )}
         </div>
       </div>

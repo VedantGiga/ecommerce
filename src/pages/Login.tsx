@@ -1,16 +1,37 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileNav from '@/components/MobileNav';
+import { loginUser } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Login:', { email, password });
+    setLoading(true);
+    
+    try {
+      const user = await loginUser(email, password);
+      localStorage.setItem('user', JSON.stringify(user));
+      toast({ title: 'Success', description: 'Logged in successfully' });
+      
+      if (user.isAdmin) {
+        navigate('/admin');
+      } else {
+        navigate('/');
+      }
+    } catch (error) {
+      toast({ title: 'Error', description: 'Invalid email or password', variant: 'destructive' });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -64,8 +85,8 @@ const Login = () => {
                 </Link>
               </div>
 
-              <button type="submit" className="btn-primary w-full">
-                Sign In
+              <button type="submit" className="btn-primary w-full" disabled={loading}>
+                {loading ? 'Signing In...' : 'Sign In'}
               </button>
             </form>
 
