@@ -1,5 +1,3 @@
-import { API_BASE_URL } from '@/config/env';
-
 // Authentication functions
 export async function registerUser(data: {
   email: string;
@@ -7,7 +5,7 @@ export async function registerUser(data: {
   firstName: string;
   lastName: string;
 }) {
-  const response = await fetch(`${API_BASE_URL}/api/register`, {
+  const response = await fetch('/api/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
@@ -22,7 +20,7 @@ export async function registerUser(data: {
 }
 
 export async function loginUser(email: string, password: string) {
-  const response = await fetch(`${API_BASE_URL}/api/login`, {
+  const response = await fetch('/api/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),
@@ -38,7 +36,7 @@ export async function loginUser(email: string, password: string) {
 
 // OTP functions
 export async function sendOTP(email: string) {
-  const response = await fetch(`${API_BASE_URL}/api/send-otp`, {
+  const response = await fetch('/api/send-otp', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email }),
@@ -53,7 +51,7 @@ export async function sendOTP(email: string) {
 }
 
 export async function verifyOTP(email: string, otp: string) {
-  const response = await fetch(`${API_BASE_URL}/api/verify-otp`, {
+  const response = await fetch('/api/verify-otp', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, otp }),
@@ -69,12 +67,12 @@ export async function verifyOTP(email: string, otp: string) {
 
 // Cart functions
 export async function getCart(userId: string) {
-  const response = await fetch(`${API_BASE_URL}/api/cart/${userId}`);
+  const response = await fetch(`/api/cart/${userId}`);
   return response.json();
 }
 
 export async function addToCart(userId: string, productId: string, quantity: number) {
-  const response = await fetch(`${API_BASE_URL}/api/cart`, {
+  const response = await fetch('/api/cart', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ userId, productId, quantity }),
@@ -83,18 +81,18 @@ export async function addToCart(userId: string, productId: string, quantity: num
 }
 
 export async function removeFromCart(id: string) {
-  const response = await fetch(`${API_BASE_URL}/api/cart/${id}`, { method: 'DELETE' });
+  const response = await fetch(`/api/cart/${id}`, { method: 'DELETE' });
   return response.json();
 }
 
 // Wishlist functions
 export async function getWishlist(userId: string) {
-  const response = await fetch(`${API_BASE_URL}/api/wishlist/${userId}`);
+  const response = await fetch(`/api/wishlist/${userId}`);
   return response.json();
 }
 
 export async function addToWishlist(userId: string, productId: string) {
-  const response = await fetch(`${API_BASE_URL}/api/wishlist`, {
+  const response = await fetch('/api/wishlist', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ userId, productId }),
@@ -103,18 +101,18 @@ export async function addToWishlist(userId: string, productId: string) {
 }
 
 export async function removeFromWishlist(id: string) {
-  const response = await fetch(`${API_BASE_URL}/api/wishlist/${id}`, { method: 'DELETE' });
+  const response = await fetch(`/api/wishlist/${id}`, { method: 'DELETE' });
   return response.json();
 }
 
 // Product functions
 export async function getProducts() {
-  const response = await fetch(`${API_BASE_URL}/api/products`);
+  const response = await fetch('/api/products');
   return response.json();
 }
 
 export async function createProduct(data: any) {
-  const response = await fetch(`${API_BASE_URL}/api/products`, {
+  const response = await fetch('/api/products', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
@@ -123,7 +121,7 @@ export async function createProduct(data: any) {
 }
 
 export async function updateProduct(id: string, data: any) {
-  const response = await fetch(`${API_BASE_URL}/api/products/${id}`, {
+  const response = await fetch(`/api/products/${id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
@@ -132,24 +130,24 @@ export async function updateProduct(id: string, data: any) {
 }
 
 export async function deleteProduct(id: string) {
-  const response = await fetch(`${API_BASE_URL}/api/products/${id}`, { method: 'DELETE' });
+  const response = await fetch(`/api/products/${id}`, { method: 'DELETE' });
   return response.json();
 }
 
 // Admin functions
 export async function getStats() {
-  const response = await fetch(`${API_BASE_URL}/api/stats`);
+  const response = await fetch('/api/stats');
   return response.json();
 }
 
 export async function getCustomers() {
-  const response = await fetch(`${API_BASE_URL}/api/customers`);
+  const response = await fetch('/api/customers');
   return response.json();
 }
 
 // Order functions
 export async function createOrder(data: any) {
-  const response = await fetch(`${API_BASE_URL}/api/orders`, {
+  const response = await fetch('/api/orders', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
@@ -158,17 +156,17 @@ export async function createOrder(data: any) {
 }
 
 export async function getOrders() {
-  const response = await fetch(`${API_BASE_URL}/api/orders`);
+  const response = await fetch('/api/orders');
   return response.json();
 }
 
 export async function getUserOrders(userId: string) {
-  const response = await fetch(`${API_BASE_URL}/api/orders/user/${userId}`);
+  const response = await fetch(`/api/orders/user/${userId}`);
   return response.json();
 }
 
 export async function updateOrderStatus(orderId: string, status: string) {
-  const response = await fetch(`${API_BASE_URL}/api/orders/${orderId}/status`, {
+  const response = await fetch(`/api/orders/${orderId}/status`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ status }),
@@ -178,7 +176,7 @@ export async function updateOrderStatus(orderId: string, status: string) {
 
 // Payment functions
 export async function createRazorpayOrder(orderId: string, amount: number) {
-  const response = await fetch(`${API_BASE_URL}/api/razorpay/create-order`, {
+  const response = await fetch('/api/razorpay/create-order', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ orderId, amount }),
@@ -187,7 +185,7 @@ export async function createRazorpayOrder(orderId: string, amount: number) {
 }
 
 export async function verifyRazorpayPayment(paymentData: any) {
-  const response = await fetch(`${API_BASE_URL}/api/razorpay/verify`, {
+  const response = await fetch('/api/razorpay/verify', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(paymentData),

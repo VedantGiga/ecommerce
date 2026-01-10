@@ -7,8 +7,6 @@ import { registerUser } from '@/lib/auth';
 import { useToast } from '@/components/ui/use-toast';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 
-import { API_BASE_URL } from '@/config/env';
-
 const Register = () => {
   const [formData, setFormData] = useState({
     firstName: '',
@@ -27,7 +25,7 @@ const Register = () => {
   const sendOTP = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${API_BASE_URL}/api/send-otp`, {
+      const response = await fetch('/api/send-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: formData.email }),
@@ -51,7 +49,7 @@ const Register = () => {
   const verifyOTP = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${API_BASE_URL}/api/verify-otp`, {
+      const response = await fetch('/api/verify-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: formData.email, otp }),
@@ -85,7 +83,7 @@ const Register = () => {
       setLoading(true);
       
       // Register user and send OTP in one step
-      const response = await fetch(`${API_BASE_URL}/api/register`, {
+      const response = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
