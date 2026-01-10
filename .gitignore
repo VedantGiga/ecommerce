@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+ main
 *.pnp
 .pnp.js
 
@@ -21,12 +22,15 @@ prisma/dev.db-journal
 # Logs
 logs
 *.log
+=======
+ main
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+ main
 # Runtime data
 pids
 *.pid
@@ -38,6 +42,29 @@ coverage/
 *.lcov
 
 # IDE files
+=======
+# Environment Variables (SENSITIVE)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Database (SENSITIVE)
+prisma/dev.db
+prisma/dev.db-journal
+*.db
+*.db-journal
+
+# Build outputs
+dist/
+build/
+.vite/
+.next/
+out/
+
+# IDE and Editor files
+ main
 .vscode/
 .idea/
 *.swp
@@ -53,8 +80,65 @@ coverage/
 ehthumbs.db
 Thumbs.db
 
+ main
 # Temporary files
 *.tmp
 *.temp
 *.local
 dist-ssr
+=======
+# Logs
+logs/
+*.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# Temporary folders
+tmp/
+temp/
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# Prisma
+.env
+prisma/.env
+
+# Local development files
+GMAIL_SETUP.md
+GMAIL_FIX.md
+ENVIRONMENT_SETUP.md
+ main
