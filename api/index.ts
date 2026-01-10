@@ -1,3 +1,6 @@
 import app from '../server/index';
+import type { VercelRequest, VercelResponse } from '@vercel/node';
 
-export default app;
+export default async (req: VercelRequest, res: VercelResponse) => {
+  return app(req, res);
+};
