@@ -67,8 +67,29 @@ const Checkout = () => {
           name: 'mergvel',
           description: `Order #${order.id.slice(0, 8)}`,
           order_id: razorpayOrder.id,
+          config: {
+            display: {
+              blocks: {
+                upi: {
+                  name: 'Pay using UPI',
+                  instruments: [
+                    { method: 'upi' }
+                  ]
+                }
+              },
+              sequence: ['block.upi'],
+              preferences: {
+                show_default_blocks: false
+              }
+            }
+          },
           handler: function (response: any) {
             navigate('/order-success', { state: { orderId: order.id } });
+          },
+          modal: {
+            ondismiss: function() {
+              toast({ title: 'Payment cancelled', description: 'You cancelled the payment', variant: 'destructive' });
+            }
           },
           prefill: {
             name: `${user.firstName} ${user.lastName}`,
