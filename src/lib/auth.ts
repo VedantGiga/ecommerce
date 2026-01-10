@@ -3,6 +3,7 @@ export async function registerUser(data: {
   password: string;
   firstName: string;
   lastName: string;
+  isVerified?: boolean;
 }) {
   const response = await fetch('http://localhost:3001/api/register', {
     method: 'POST',
