@@ -1,11 +1,14 @@
+ main
+// Authentication functions
+=======
 import { API_BASE_URL } from '@/config/env';
 
+ main
 export async function registerUser(data: {
   email: string;
   password: string;
   firstName: string;
   lastName: string;
-  isVerified?: boolean;
 }) {
   const response = await fetch(`${API_BASE_URL}/api/register`, {
     method: 'POST',
@@ -31,6 +34,37 @@ export async function loginUser(email: string, password: string) {
   if (!response.ok) {
     const error = await response.json();
     throw new Error(error.error || 'Login failed');
+  }
+
+  return response.json();
+}
+
+// OTP functions
+export async function sendOTP(email: string) {
+  const response = await fetch('http://localhost:3001/api/send-otp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
+  });
+
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.error || 'Failed to send OTP');
+  }
+
+  return response.json();
+}
+
+export async function verifyOTP(email: string, otp: string) {
+  const response = await fetch('http://localhost:3001/api/verify-otp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, otp }),
+  });
+
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.error || 'OTP verification failed');
   }
 
   return response.json();
@@ -105,6 +139,7 @@ export async function deleteProduct(id: string) {
   return response.json();
 }
 
+// Admin functions
 export async function getStats() {
   const response = await fetch(`${API_BASE_URL}/api/stats`);
   return response.json();
@@ -144,7 +179,7 @@ export async function updateOrderStatus(orderId: string, status: string) {
   return response.json();
 }
 
-// Razorpay Payment
+// Payment functions
 export async function createRazorpayOrder(orderId: string, amount: number) {
   const response = await fetch(`${API_BASE_URL}/api/razorpay/create-order`, {
     method: 'POST',

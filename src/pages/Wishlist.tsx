@@ -5,7 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileNav from '@/components/MobileNav';
 import { getWishlist, removeFromWishlist, addToCart } from '@/lib/auth';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/components/ui/use-toast';
 
 const Wishlist = () => {
   const [user, setUser] = useState<any>(null);

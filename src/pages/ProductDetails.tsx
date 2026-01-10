@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import MobileNav from '@/components/MobileNav';
 import ProductDetailsSkeleton from '@/components/ProductDetailsSkeleton';
 import { getProducts, addToCart, addToWishlist } from '@/lib/auth';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/components/ui/use-toast';
 
 const ProductDetails = () => {
   const { id } = useParams<{ id: string }>();
