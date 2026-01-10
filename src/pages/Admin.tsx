@@ -179,7 +179,7 @@ const Admin = () => {
               <ArrowLeft className="w-4 h-4" />
               <span className="text-sm hidden sm:inline">Back to Store</span>
             </Link>
-            <span className="text-lg md:text-xl font-semibold tracking-tight">Atelier Admin</span>
+            <span className="text-lg md:text-xl font-semibold tracking-tight">mergvel Admin</span>
           </div>
           <div className="flex items-center gap-3">
             <Button variant="outline" size="sm" className="hidden md:flex gap-2">
@@ -450,11 +450,11 @@ const Admin = () => {
                   <div className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium mb-2">Store Name</label>
-                      <Input defaultValue="Atelier" />
+                      <Input defaultValue="mergvel" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium mb-2">Contact Email</label>
-                      <Input defaultValue="hello@atelier.com" />
+                      <Input defaultValue="hello@mergvel.com" />
                     </div>
                     <Button>Save Changes</Button>
                   </div>

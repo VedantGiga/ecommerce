@@ -11,7 +11,7 @@ app.use(cors());
 app.use(express.json());
 
 // ADMIN CREDENTIALS
-const ADMIN_EMAIL = 'admin@atelier.com';
+const ADMIN_EMAIL = 'admin@mergvel.com';
 const ADMIN_PASSWORD = 'admin123';
 
 // Razorpay Configuration

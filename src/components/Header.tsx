@@ -83,7 +83,7 @@ const Header = () => {
             {/* Logo */}
             <Link to="/" className="absolute left-1/2 -translate-x-1/2">
               <span className="text-xl md:text-2xl font-semibold tracking-[-0.02em] uppercase">
-                Atelier
+                mergvel
               </span>
             </Link>
 

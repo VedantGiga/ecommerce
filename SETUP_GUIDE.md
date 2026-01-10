@@ -1,7 +1,7 @@
 # E-Commerce Full Setup Guide
 
 ## Admin Credentials
-**Email:** admin@atelier.com  
+**Email:** admin@mergvel.com  
 **Password:** admin123
 
 > **Note:** Change these credentials in `server/index.ts` (lines 11-12) before deploying to production.

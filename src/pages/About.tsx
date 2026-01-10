@@ -14,7 +14,7 @@ const About = () => {
               Our Story
             </h1>
             <p className="body-large text-muted-foreground leading-relaxed">
-              Founded in 2020, Atelier represents the intersection of timeless design 
+              Founded in 2020, mergvel represents the intersection of timeless design 
               and contemporary fashion. We believe in creating pieces that transcend 
               seasons and trends.
             </p>
@@ -56,7 +56,7 @@ const About = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="heading-display text-2xl md:text-3xl mb-6">
-                The Team Behind Atelier
+                The Team Behind mergvel
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
                 Our team is a diverse group of designers, artisans, and fashion 
@@ -65,7 +65,7 @@ const About = () => {
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 From our design studio to our partner workshops, every person 
-                involved in creating Atelier pieces shares our commitment to 
+                involved in creating mergvel pieces shares our commitment to 
                 quality and sustainability.
               </p>
             </div>
@@ -79,7 +79,7 @@ const About = () => {
             <h2 className="heading-display text-2xl md:text-4xl mb-6">
               "Fashion should be a reflection of who you are, not who you're told to be."
             </h2>
-            <p className="text-background/70">— Atelier Founder</p>
+            <p className="text-background/70">— mergvel Founder</p>
           </div>
         </section>
       </main>
