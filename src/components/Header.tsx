@@ -43,6 +43,12 @@ const Header = () => {
     { name: 'Contact', href: '/contact' },
   ];
 
+  const userLinks = user ? [
+    ...(user.isAdmin ? [{ name: 'Dashboard', href: '/admin' }] : []),
+    { name: 'Wishlist', href: '/wishlist' },
+    { name: 'Account', href: '/account' },
+  ] : [];
+
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm">
@@ -131,11 +137,11 @@ const Header = () => {
               ))}
               {user && (
                 <>
-                  {user.isAdmin && (
-                    <Link to="/admin" className="nav-link py-2" onClick={() => setIsMenuOpen(false)}>Dashboard</Link>
-                  )}
-                  <Link to="/wishlist" className="nav-link py-2" onClick={() => setIsMenuOpen(false)}>Wishlist</Link>
-                  <Link to="/account" className="nav-link py-2" onClick={() => setIsMenuOpen(false)}>Account</Link>
+                  {userLinks.map((link) => (
+                    <Link key={link.name} to={link.href} className="nav-link py-2" onClick={() => setIsMenuOpen(false)}>
+                      {link.name}
+                    </Link>
+                  ))}
                   <button onClick={() => { handleLogout(); setIsMenuOpen(false); }} className="nav-link py-2 text-left">Logout</button>
                 </>
               )}

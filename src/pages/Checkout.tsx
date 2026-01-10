@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { CreditCard, Smartphone } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { getCart, createOrder } from '@/lib/auth';
+import { getCart, createOrder, createRazorpayOrder } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 
 const Checkout = () => {
@@ -55,9 +55,36 @@ const Checkout = () => {
     };
     
     try {
-      await createOrder(orderData);
-      toast({ title: 'Success', description: 'Order placed successfully!' });
-      setTimeout(() => navigate('/account'), 2000);
+      const order = await createOrder(orderData);
+      
+      if (paymentMethod === 'upi') {
+        const razorpayOrder = await createRazorpayOrder(order.id, total);
+        
+        const options = {
+          key: 'rzp_test_S21MpvwqHew3oU',
+          amount: razorpayOrder.amount,
+          currency: razorpayOrder.currency,
+          name: 'Atelier',
+          description: `Order #${order.id.slice(0, 8)}`,
+          order_id: razorpayOrder.id,
+          handler: function (response: any) {
+            navigate('/order-success', { state: { orderId: order.id } });
+          },
+          prefill: {
+            name: `${user.firstName} ${user.lastName}`,
+            email: user.email,
+          },
+          theme: {
+            color: '#000000',
+          },
+        };
+        
+        const rzp = new (window as any).Razorpay(options);
+        rzp.open();
+      } else {
+        toast({ title: 'Success', description: 'Order placed successfully!' });
+        setTimeout(() => navigate('/order-success', { state: { orderId: order.id } }), 1000);
+      }
     } catch (error) {
       toast({ title: 'Error', description: 'Failed to place order', variant: 'destructive' });
     }
@@ -108,8 +135,9 @@ const Checkout = () => {
 
                 {paymentMethod === 'upi' && (
                   <div className="mt-6">
-                    <label className="block text-sm font-medium mb-2">UPI ID</label>
-                    <input type="text" placeholder="yourname@upi" className="input-minimal" />
+                    <p className="text-sm text-muted-foreground">
+                      You will be redirected to Razorpay payment gateway
+                    </p>
                   </div>
                 )}
               </div>
