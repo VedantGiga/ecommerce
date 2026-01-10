@@ -4,7 +4,7 @@ import { CreditCard, Smartphone } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getCart, createOrder, createRazorpayOrder } from '@/lib/auth';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/components/ui/use-toast';
 
 const Checkout = () => {
   const [user, setUser] = useState<any>(null);

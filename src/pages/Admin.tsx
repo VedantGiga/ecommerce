@@ -29,7 +29,7 @@ import {
 } from '@/components/ui/table';
 import ThemeToggle from '@/components/ThemeToggle';
 import { getOrders, updateOrderStatus, getProducts, createProduct, updateProduct, deleteProduct, getStats, getCustomers } from '@/lib/auth';
-import { useToast } from '@/hooks/use-toast';
+import { useToast } from '@/components/ui/use-toast';
 
 type TabType = 'dashboard' | 'products' | 'orders' | 'customers' | 'settings';
 
