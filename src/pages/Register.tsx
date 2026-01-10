@@ -7,7 +7,7 @@ import { registerUser } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 
-const API_BASE_URL = 'http://localhost:3001';
+import { API_BASE_URL } from '@/config/env';
 
 const Register = () => {
   const [formData, setFormData] = useState({
