@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "npx concurrently \"npm run server\" \"vite\" --names \"SERVER,FRONTEND\" --prefix-colors \"blue,green\" --raw",
     "server": "tsx watch server/index.ts",
-    "build": "vite build",
+    "build": "vite build && prisma generate",
     "lint": "eslint .",
     "preview": "vite preview",
     "prisma:generate": "prisma generate",
