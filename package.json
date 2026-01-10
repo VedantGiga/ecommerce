@@ -6,13 +6,13 @@
   "scripts": {
     "dev": "npx concurrently \"npm run server\" \"vite\" --names \"SERVER,FRONTEND\" --prefix-colors \"blue,green\" --raw",
     "server": "tsx watch server/index.ts",
-    "build": "vite build",
+    "build": "prisma generate && vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
     "prisma:generate": "prisma generate",
     "prisma:push": "prisma db push",
-    "vercel-build": "npm run build"
+    "vercel-build": "prisma generate && vite build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
