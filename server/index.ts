@@ -63,7 +63,6 @@ app.get('/api/cart/:userId', async (req, res) => {
       where: { userId: req.params.userId },
       include: { product: true },
     });
-    console.log('Cart items for user:', req.params.userId, items);
     res.json(items);
   } catch (error: any) {
     console.error('Cart fetch error:', error);
