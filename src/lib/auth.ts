@@ -1,3 +1,5 @@
+import API_BASE_URL from '@/config/env';
+
 export async function registerUser(data: {
   email: string;
   password: string;
@@ -5,7 +7,7 @@ export async function registerUser(data: {
   lastName: string;
   isVerified?: boolean;
 }) {
-  const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/register`, {
+  const response = await fetch(`${API_BASE_URL}/api/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
@@ -20,7 +22,7 @@ export async function registerUser(data: {
 }
 
 export async function loginUser(email: string, password: string) {
-  const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/login`, {
+  const response = await fetch(`${API_BASE_URL}/api/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),
@@ -76,7 +78,7 @@ export async function removeFromWishlist(id: string) {
 
 // Product functions
 export async function getProducts() {
-  const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/products`);
+  const response = await fetch(`${API_BASE_URL}/api/products`);
   return response.json();
 }
 
