@@ -109,8 +109,8 @@ const Contact = () => {
                     <Mail className="w-5 h-5 mt-0.5 text-muted-foreground" />
                     <div>
                       <p className="font-medium">Email</p>
-                      <a href="mailto:hello@atelier.com" className="text-muted-foreground hover:text-foreground transition-colors">
-                        hello@atelier.com
+                      <a href="mailto:hello@mergvel.com" className="text-muted-foreground hover:text-foreground transition-colors">
+                        hello@mergvel.com
                       </a>
                     </div>
                   </div>

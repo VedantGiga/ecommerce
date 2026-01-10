@@ -54,7 +54,7 @@ const Footer = () => {
             {/* Brand */}
             <div className="lg:col-span-2 space-y-4">
               <span className="text-xl font-semibold tracking-[-0.02em] uppercase">
-                Atelier
+                mergvel
               </span>
               <p className="body-small max-w-xs">
                 Timeless pieces for the modern wardrobe. Designed with intention, crafted with care.
@@ -226,7 +226,7 @@ const Footer = () => {
         <div className="container-custom">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="body-small">
-              © {new Date().getFullYear()} Atelier. All rights reserved.
+              © {new Date().getFullYear()} mergvel. All rights reserved.
             </p>
             <nav className="flex flex-wrap justify-center gap-6">
               <Link to="/privacy" className="body-small hover:text-foreground transition-colors">

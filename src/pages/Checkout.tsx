@@ -64,7 +64,7 @@ const Checkout = () => {
           key: 'rzp_test_S21MpvwqHew3oU',
           amount: razorpayOrder.amount,
           currency: razorpayOrder.currency,
-          name: 'Atelier',
+          name: 'mergvel',
           description: `Order #${order.id.slice(0, 8)}`,
           order_id: razorpayOrder.id,
           handler: function (response: any) {
