@@ -55,35 +55,24 @@ const Checkout = () => {
     };
     
     try {
-      const order = await createOrder(orderData);
-      
       if (paymentMethod === 'upi') {
-        const razorpayOrder = await createRazorpayOrder(order.id, total);
+        const razorpayOrder = await createRazorpayOrder('temp', total);
         
         const options = {
           key: 'rzp_test_S21MpvwqHew3oU',
           amount: razorpayOrder.amount,
           currency: razorpayOrder.currency,
           name: 'mergvel',
-          description: `Order #${order.id.slice(0, 8)}`,
+          description: 'Order Payment',
           order_id: razorpayOrder.id,
-          config: {
-            display: {
-              blocks: {
-                upi: {
-                  name: 'Pay using UPI',
-                  instruments: [
-                    { method: 'upi' }
-                  ]
-                }
-              },
-              sequence: ['block.upi'],
-              preferences: {
-                show_default_blocks: false
-              }
-            }
+          method: {
+            upi: true,
+            card: false,
+            netbanking: false,
+            wallet: false
           },
-          handler: function (response: any) {
+          handler: async function (response: any) {
+            const order = await createOrder(orderData);
             navigate('/order-success', { state: { orderId: order.id } });
           },
           modal: {
@@ -103,11 +92,12 @@ const Checkout = () => {
         const rzp = new (window as any).Razorpay(options);
         rzp.open();
       } else {
+        const order = await createOrder(orderData);
         toast({ title: 'Success', description: 'Order placed successfully!' });
         setTimeout(() => navigate('/order-success', { state: { orderId: order.id } }), 1000);
       }
     } catch (error) {
-      toast({ title: 'Error', description: 'Failed to place order', variant: 'destructive' });
+      toast({ title: 'Error', description: 'Failed to initiate payment', variant: 'destructive' });
     }
   };
 
@@ -155,7 +145,7 @@ const Checkout = () => {
                 </div>
 
                 {paymentMethod === 'upi' && (
-                  <div className="mt-6">
+                  <div className="mt-4">
                     <p className="text-sm text-muted-foreground">
                       You will be redirected to Razorpay payment gateway
                     </p>

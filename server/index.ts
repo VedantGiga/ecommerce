@@ -65,7 +65,6 @@ app.get('/api/cart/:userId', async (req, res) => {
     });
     res.json(items);
   } catch (error: any) {
-    console.error('Cart fetch error:', error);
     res.status(400).json({ error: error.message });
   }
 });
