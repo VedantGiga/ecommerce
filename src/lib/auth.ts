@@ -5,7 +5,7 @@ export async function registerUser(data: {
   lastName: string;
   isVerified?: boolean;
 }) {
-  const response = await fetch('http://localhost:3001/api/register', {
+  const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
@@ -20,7 +20,7 @@ export async function registerUser(data: {
 }
 
 export async function loginUser(email: string, password: string) {
-  const response = await fetch('http://localhost:3001/api/login', {
+  const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),
@@ -36,12 +36,12 @@ export async function loginUser(email: string, password: string) {
 
 // Cart functions
 export async function getCart(userId: string) {
-  const response = await fetch(`http://localhost:3001/api/cart/${userId}`);
+  const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/cart/${userId}`);
   return response.json();
 }
 
 export async function addToCart(userId: string, productId: string, quantity: number) {
-  const response = await fetch('http://localhost:3001/api/cart', {
+  const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/cart`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ userId, productId, quantity }),
@@ -50,7 +50,7 @@ export async function addToCart(userId: string, productId: string, quantity: num
 }
 
 export async function removeFromCart(id: string) {
-  const response = await fetch(`http://localhost:3001/api/cart/${id}`, { method: 'DELETE' });
+  const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/cart/${id}`, { method: 'DELETE' });
   return response.json();
 }
 
@@ -76,7 +76,7 @@ export async function removeFromWishlist(id: string) {
 
 // Product functions
 export async function getProducts() {
-  const response = await fetch('http://localhost:3001/api/products');
+  const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/products`);
   return response.json();
 }
 

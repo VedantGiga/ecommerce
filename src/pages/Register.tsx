@@ -25,7 +25,7 @@ const Register = () => {
   const sendOTP = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:3001/api/send-otp', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/send-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: formData.email }),
@@ -49,7 +49,7 @@ const Register = () => {
   const verifyOTP = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:3001/api/verify-otp', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/verify-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: formData.email, otp }),
@@ -83,7 +83,7 @@ const Register = () => {
       setLoading(true);
       
       // Register user and send OTP in one step
-      const response = await fetch('http://localhost:3001/api/register', {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:3001'}/api/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
