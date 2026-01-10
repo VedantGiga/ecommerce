@@ -140,3 +140,22 @@ export async function updateOrderStatus(orderId: string, status: string) {
   });
   return response.json();
 }
+
+// Razorpay Payment
+export async function createRazorpayOrder(orderId: string, amount: number) {
+  const response = await fetch('http://localhost:3001/api/razorpay/create-order', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ orderId, amount }),
+  });
+  return response.json();
+}
+
+export async function verifyRazorpayPayment(paymentData: any) {
+  const response = await fetch('http://localhost:3001/api/razorpay/verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(paymentData),
+  });
+  return response.json();
+}
