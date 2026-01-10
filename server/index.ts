@@ -7,7 +7,7 @@ import Razorpay from 'razorpay';
 const app = express();
 const prisma = new PrismaClient();
 
-app.use(cors());
+app.use(cors({ origin: 'http://localhost:8080', credentials: true }));
 app.use(express.json());
 
 // ADMIN CREDENTIALS
